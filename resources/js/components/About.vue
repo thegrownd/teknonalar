@@ -241,7 +241,7 @@ import { useSEO } from '../composables/useSEO'
 useSEO(
   ref('Tentang Kami'),
   ref('TeknoNalar adalah platform edukasi teknologi, cyber security, dan pemrograman yang logis dan mudah dipahami.'),
-  ref('/images/logo.png'),
+  ref('/Image/logo.png'),
   'website'
 )
 </script>

@@ -1,16 +1,16 @@
 <template>
   <div class="animate-fade-in">
     <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-10">
       <div class="animate-slide-in-left">
-        <h1 class="text-4xl font-bold tracking-tight gradient-text mb-2">Artikel & Analisis</h1>
-        <p class="text-secondary">Wawasan terkini seputar Cyber Security, Pemrograman, dan Teknologi Digital.</p>
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight gradient-text mb-3 leading-tight">Artikel & Analisis</h1>
+        <p class="text-secondary text-base leading-relaxed max-w-2xl">Wawasan terkini seputar Cyber Security, Pemrograman, dan Teknologi Digital.</p>
       </div>
       <div class="flex items-center gap-3 animate-slide-in-right">
         <select 
           v-model="filter" 
-          class="px-4 py-2.5 rounded-xl border-2 border-cyan-200 dark:border-cyan-800 input-theme text-sm font-medium focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800 outline-none transition-all cursor-pointer appearance-none pr-10 relative"
-          style="background-image: url(&quot;data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e&quot;); background-position: right 0.5rem center; background-repeat: no-repeat; background-size: 1.5em 1.5em;"
+          class="px-3 py-2 rounded-lg border border-cyan-200 dark:border-cyan-800 input-theme text-sm font-medium focus:border-cyan-500 focus:ring-1 focus:ring-cyan-200 dark:focus:ring-cyan-800 outline-none transition-all cursor-pointer appearance-none pr-8 relative"
+          style="background-image: url(&quot;data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e&quot;); background-position: right 0.5rem center; background-repeat: no-repeat; background-size: 1.25em 1.25em;"
         >
           <option value="" class="bg-card text-primary">🎯 Semua Topik</option>
           <option class="bg-card text-primary">Cyber Security</option>
@@ -18,16 +18,16 @@
           <option class="bg-card text-primary">Teknologi</option>
           <option class="bg-card text-primary">Sistem Digital</option>
         </select>
-        <router-link v-if="isAuth" to="/articles/new" class="inline-flex items-center gap-2 home-cta-button">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        <router-link v-if="isAuth" to="/articles/new" class="inline-flex items-center gap-2 home-cta-button text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
           Tambah Artikel
         </router-link>
       </div>
     </div>
 
     <!-- Hero Section with Modern Design -->
-    <section v-if="hero" class="relative mb-10 rounded-3xl overflow-hidden shadow-2xl group animate-fade-in">
-      <div class="relative min-h-[450px]">
+    <section v-if="hero" class="relative mb-12 rounded-2xl overflow-hidden shadow-xl group animate-fade-in">
+      <div class="relative min-h-[400px]">
         <!-- Image with Loading State -->
         <div v-if="!imageLoaded[hero.id]" class="absolute inset-0 skeleton"></div>
         <img 
@@ -35,28 +35,28 @@
           :alt="hero.title"
           @load="imageLoaded[hero.id] = true"
           @error="handleImageError"
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
         />
         <div :class="['absolute inset-0 bg-gradient-to-t', overlayClass]"></div>
         
         <!-- Content -->
-        <div class="relative min-h-[450px] flex items-end">
-          <div class="p-8 sm:p-12 w-full">
-            <div class="flex items-center gap-3 mb-4">
-              <span :class="['px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider', labelClass(hero.category)]">
+        <div class="relative min-h-[400px] flex items-end">
+          <div class="p-6 sm:p-8 w-full">
+            <div class="flex items-center gap-2 mb-3">
+              <span :class="['px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide', labelClass(hero.category)]">
                 {{ hero.category }}
               </span>
               <span class="text-white/80 text-sm">{{ formatDate(hero.created_at) }}</span>
             </div>
-            <h2 class="font-bold text-4xl sm:text-5xl leading-tight mb-4 text-white drop-shadow-lg">{{ hero.title }}</h2>
-            <p class="text-white/90 text-lg mb-6 line-clamp-2 max-w-3xl">{{ hero.content }}</p>
-            <div class="flex items-center gap-4">
-              <button @click="openDetail(hero)" class="inline-flex items-center gap-2 btn-gradient px-6 py-3 rounded-xl font-semibold shadow-xl">
+            <h2 class="font-bold text-3xl sm:text-4xl leading-tight mb-3 text-white drop-shadow-md">{{ hero.title }}</h2>
+            <p class="text-white/90 text-base mb-5 line-clamp-2 max-w-3xl">{{ hero.content }}</p>
+            <div class="flex items-center gap-3">
+              <button @click="openDetail(hero)" class="inline-flex items-center gap-2 btn-gradient px-5 py-2.5 rounded-lg font-medium shadow-lg">
                 Baca Selengkapnya
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
               </button>
               <div class="flex items-center gap-2 text-white/80">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                 <span class="text-sm font-medium">{{ hero.user?.name }}</span>
               </div>
             </div>
@@ -67,14 +67,14 @@
 
     <!-- Main Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div class="lg:col-span-2 space-y-6">
+      <div class="lg:col-span-2 space-y-8">
         <!-- Articles Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <article
             v-for="(a, index) in filteredArticles"
             :key="a.id"
             :style="{ animationDelay: `${index * 0.1}s` }"
-            class="card-hover card-theme rounded-2xl shadow-lg overflow-hidden group animate-fade-in"
+            class="card-hover card-theme rounded-xl shadow-md overflow-hidden group animate-fade-in"
           >
             <!-- Image Container -->
             <div class="relative overflow-hidden aspect-[16/10]">
@@ -84,50 +84,50 @@
                 :alt="a.title"
                 @load="imageLoaded[a.id] = true"
                 @error="handleImageError"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" 
                 loading="lazy" 
               />
-              <div :class="['absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300', cardOverlayClass]"></div>
-              <span :class="['absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg', labelClass(a.category)]">
+              <div :class="['absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200', cardOverlayClass]"></div>
+              <span :class="['absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wide shadow-md', labelClass(a.category)]">
                 {{ a.category }}
               </span>
             </div>
 
             <!-- Content -->
-            <div class="p-5">
-              <h2 class="text-xl font-bold mb-2 line-clamp-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                <span :class="isSearching ? 'text-[#000000]' : ''">{{ a.title }}</span>
+            <div class="p-4 search-results">
+              <h2 class="article-title text-lg font-bold mb-2 line-clamp-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                <span :class="isSearching ? 'dark:text-[#ffffff]' : ''">{{ a.title }}</span>
               </h2>
               
-              <div class="flex items-center gap-2 mb-3 text-sm text-muted">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <div class="flex items-center gap-2 mb-3 text-xs text-muted">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                 </svg>
                 <span>{{ a.user?.name }}</span>
                 <span class="text-muted">•</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
                 </svg>
                 <span>{{ formatDate(a.created_at) }}</span>
               </div>
 
-              <p :class="['text-sm line-clamp-3 mb-4', isSearching ? 'text-[#000000]' : 'text-secondary']">{{ a.content }}</p>
+              <p :class="['article-description text-sm line-clamp-3 mb-4', isSearching ? 'dark:text-[#f8f9fa]' : 'text-secondary']">{{ a.content }}</p>
 
               <!-- Action Buttons -->
-              <div class="flex items-center gap-3 pt-3 border-t border-theme">
-                <button @click="openDetail(a)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-lg font-medium transition-all">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <div class="flex items-center gap-2 pt-3 border-t border-theme">
+                <button @click="openDetail(a)" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-md font-medium transition-all text-sm">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
                   </svg>
                   Baca
                 </button>
-                <router-link v-if="isAuth && (currentUserId === a.user_id || isAdmin)" :to="`/articles/${a.id}/edit`" class="p-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <router-link v-if="isAuth && (currentUserId === a.user_id || isAdmin)" :to="`/articles/${a.id}/edit`" class="p-1.5 rounded-md bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
                   </svg>
                 </router-link>
-                <button v-if="isSuperAdmin" @click="remove(a.id)" class="p-2 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <button v-if="isSuperAdmin" @click="remove(a.id)" class="p-1.5 rounded-md bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6 19c0 1.1.9 2 2 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
                   </svg>
                 </button>
@@ -137,59 +137,59 @@
         </div>
 
         <!-- Video/Media Section with Modern Design -->
-        <section class="mt-10">
-          <div class="flex items-center justify-between mb-6">
+        <section class="mt-8">
+          <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-2xl font-bold gradient-text">Video & Media</h3>
+              <h3 class="text-xl font-bold gradient-text">Video & Media</h3>
               <p class="text-sm text-gray-600 dark:text-gray-400">Konten edukasi pilihan</p>
             </div>
             <div class="flex gap-2">
-              <button v-if="isAdmin" @click="showUploadModal = true" class="inline-flex items-center gap-2 home-cta-button">
-                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+              <button v-if="isAdmin" @click="showUploadModal = true" class="inline-flex items-center gap-2 home-cta-button text-sm">
+                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
                  Tambah Video
               </button>
               <template v-if="videos.length > 0">
-                <button @click="scrollLeft" class="p-3 rounded-xl card-dark-theme border-2 border-cyan-200 dark:border-cyan-800 hover:border-cyan-500 transition-all shadow-md hover:shadow-lg" aria-label="Prev">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                <button @click="scrollLeft" class="p-2 rounded-lg card-dark-theme border border-cyan-200 dark:border-cyan-800 hover:border-cyan-500 transition-all shadow-sm hover:shadow-md" aria-label="Prev">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
                 </button>
-                <button @click="scrollRight" class="p-3 rounded-xl card-dark-theme border-2 border-cyan-200 dark:border-cyan-800 hover:border-cyan-500 transition-all shadow-md hover:shadow-lg" aria-label="Next">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                <button @click="scrollRight" class="p-2 rounded-lg card-dark-theme border border-cyan-200 dark:border-cyan-800 hover:border-cyan-500 transition-all shadow-sm hover:shadow-md" aria-label="Next">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
                 </button>
               </template>
             </div>
           </div>
           
-          <div v-if="videos.length === 0" class="flex flex-col items-center justify-center py-12 px-4 text-center rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
-            <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400 dark:text-gray-500">
-               <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2z"/></svg>
+          <div v-if="videos.length === 0" class="flex flex-col items-center justify-center py-8 px-4 text-center rounded-xl border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/30">
+            <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400 dark:text-gray-500">
+               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2z"/></svg>
             </div>
-            <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Belum ada video</h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400 max-w-sm">Video edukasi dan tutorial akan muncul di sini.</p>
+            <h4 class="text-base font-semibold text-gray-900 dark:text-white mb-1">Belum ada video</h4>
+            <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xs">Video edukasi dan tutorial akan muncul di sini.</p>
           </div>
 
-          <div v-else ref="carousel" class="flex overflow-x-auto gap-4 scroll-smooth snap-x snap-mandatory pb-4 -mx-2 px-2">
-          <div v-for="v in videos" :key="v.id" class="min-w-[280px] snap-start card-dark-theme rounded-2xl shadow-lg hover:shadow-2xl transition-all overflow-hidden group">
+          <div v-else ref="carousel" class="flex overflow-x-auto gap-3 scroll-smooth snap-x snap-mandatory pb-3 -mx-2 px-2">
+          <div v-for="v in videos" :key="v.id" class="min-w-[260px] snap-start card-dark-theme rounded-lg shadow-sm hover:shadow-md transition-all overflow-hidden group">
               <div class="relative overflow-hidden cursor-pointer" @click="openPlayer(v)">
-                <img :src="v.thumbnail_path || 'https://via.placeholder.com/640x360?text=Video'" :alt="v.title" class="w-full h-40 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center transform group-hover:scale-110 transition-transform">
-                    <svg class="w-6 h-6 text-cyan-600 ml-1" viewBox="0 0 24 24" fill="currentColor">
+                <img :src="v.thumbnail_path || 'https://via.placeholder.com/640x360?text=Video'" :alt="v.title" class="w-full h-36 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-cyan-600 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M8 5v14l11-7z"/>
                     </svg>
                   </div>
                 </div>
                 <!-- Delete Button for Admin -->
-                <button v-if="isAdmin" @click.stop="confirmDeleteVideo(v)" class="absolute top-2 right-2 p-1.5 bg-red-500/80 hover:bg-red-600 rounded-lg text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm z-10" title="Hapus Video">
-                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                <button v-if="isAdmin" @click.stop="confirmDeleteVideo(v)" class="absolute top-1.5 right-1.5 p-1 bg-red-500/80 hover:bg-red-600 rounded-md text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm z-10" title="Hapus Video">
+                   <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                 </button>
-                <div class="absolute bottom-2 right-2 px-2 py-1 bg-black/80 rounded text-white text-xs font-semibold backdrop-blur-sm">
+                <div class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-black/70 rounded text-white text-xs font-medium backdrop-blur-sm">
                   {{ v.duration || '00:00' }}
                 </div>
               </div>
-              <div class="p-4">
-                <div class="text-sm font-bold mb-2 line-clamp-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{{ v.title }}</div>
-                <div class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <div class="p-3">
+                <div class="text-sm font-semibold mb-1 line-clamp-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{{ v.title }}</div>
+                <div class="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
                   </svg>
                   <span>{{ v.views || 0 }} views</span>
@@ -203,32 +203,32 @@
       <!-- Modern Sidebar -->
       <aside class="space-y-6">
         <!-- Popular Articles -->
-        <div class="card-dark-theme rounded-2xl shadow-lg p-6 border border-cyan-100 dark:border-cyan-900">
-          <div class="flex items-center gap-2 mb-1">
-            <svg class="w-6 h-6 text-cyan-600" viewBox="0 0 24 24" fill="currentColor">
+        <div class="card-dark-theme rounded-xl shadow-md p-5 border border-cyan-100 dark:border-cyan-900">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-cyan-600" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
             </svg>
-            <h4 class="text-xl font-bold gradient-text">10 Terpopuler Minggu Ini</h4>
+            <h4 class="text-lg font-bold gradient-text">10 Terpopuler Minggu Ini</h4>
           </div>
-          <p class="text-xs text-muted mb-4 flex items-center gap-1">
+          <p class="text-xs text-muted mb-3 flex items-center gap-1">
             <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             {{ weekRange }}
           </p>
-          <ul class="space-y-4">
+          <ul class="space-y-3">
             <li v-for="(p, index) in popular" :key="p.id" class="group">
               <a @click.prevent="openDetail(p)" href="#" class="block">
-                <div class="flex gap-3">
+                <div class="flex gap-2.5">
                   <div class="relative flex-shrink-0">
-                    <div class="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center text-white font-bold text-sm">
+                    <div class="w-7 h-7 rounded-full bg-gradient-primary flex items-center justify-center text-white font-semibold text-xs">
                       {{ index + 1 }}
                     </div>
-                    <span v-if="index === 0" class="absolute -top-3 -right-3 bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold shadow-sm animate-pulse">POPULER</span>
+                    <span v-if="index === 0" class="absolute -top-2 -right-2 bg-red-500 text-white text-[8px] px-1 py-0.5 rounded-full font-semibold shadow-sm animate-pulse">POPULER</span>
                   </div>
                   <div class="flex-1">
-                    <div class="text-sm font-semibold group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2 mb-1">
+                    <div class="text-sm font-medium group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2 mb-1">
                       {{ p.title }}
                     </div>
-                    <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                    <div class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                       <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
                       </svg>
@@ -242,56 +242,54 @@
         </div>
 
         <!-- Sponsor Ad -->
-        <div class="rounded-2xl shadow-lg overflow-hidden relative group">
+        <div class="rounded-lg shadow-sm overflow-hidden relative group">
           <!-- Background Image -->
           <div class="absolute inset-0">
              <img 
                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600" 
                alt="Ad Background" 
-               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
              />
-             <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/90 to-blue-900/90"></div>
+             <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/85 to-blue-900/85"></div>
           </div>
           
           <!-- Content -->
-          <div class="relative p-8 text-white text-center">
-            <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30">
-              <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-              </svg>
+          <div class="relative p-6 text-white text-center">
+            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mx-auto mb-3 border border-white/20">
+              <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
             </div>
-            <h4 class="text-xl font-bold mb-2">TeknoNalar Pro</h4>
-            <p class="text-sm text-cyan-100 mb-6">Akses konten eksklusif, tutorial mendalam, dan komunitas premium.</p>
-            <a href="#" @click.prevent="openProModal" class="inline-block w-full py-3 px-4 rounded-xl bg-white text-cyan-900 font-bold hover:bg-cyan-50 transition-colors shadow-lg">
+            <h4 class="text-lg font-bold mb-1">TeknoNalar Pro</h4>
+            <p class="text-sm text-cyan-100 mb-4">Akses konten eksklusif, tutorial mendalam, dan komunitas premium.</p>
+            <a href="#" @click.prevent="openProModal" class="inline-block w-full py-2.5 px-4 rounded-lg bg-white text-cyan-900 font-semibold hover:bg-cyan-50 transition-colors shadow-md">
               Gabung Sekarang
             </a>
-            <p class="text-xs text-white/60 mt-4">Mulai dari Rp 49.000/bulan</p>
+            <p class="text-xs text-white/70 mt-3">Mulai dari Rp 49.000/bulan</p>
           </div>
         </div>
 
         <!-- Newsletter -->
-        <div class="card-dark-theme rounded-2xl shadow-lg p-6 border border-cyan-100 dark:border-cyan-900">
-          <div class="flex items-center gap-2 mb-3">
-            <svg class="w-6 h-6 text-cyan-600" viewBox="0 0 24 24" fill="currentColor">
+        <div class="card-dark-theme rounded-xl shadow-sm p-5 border border-cyan-100 dark:border-cyan-900">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-cyan-600" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
             </svg>
-            <h4 class="text-lg font-bold gradient-text">Newsletter</h4>
+            <h4 class="text-base font-bold gradient-text">Newsletter</h4>
           </div>
-          <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Dapatkan tips teknologi dan keamanan terbaru langsung ke email Anda.</p>
-          <div class="space-y-3">
-            <div v-if="authState.isAuth" class="text-sm text-cyan-600 dark:text-cyan-400 font-medium mb-2">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Dapatkan tips teknologi dan keamanan terbaru langsung ke email Anda.</p>
+          <div class="space-y-2">
+            <div v-if="authState.isAuth" class="text-sm text-cyan-600 dark:text-cyan-400 font-medium mb-1">
               Masuk sebagai: {{ authState.user?.email }}
             </div>
             <button 
               @click="subscribe" 
-              class="w-full btn-gradient text-white px-4 py-2.5 rounded-xl font-semibold shadow-lg hover:shadow-cyan-500/30 transition-all active:scale-95 flex items-center justify-center gap-2"
+              class="w-full btn-gradient text-white px-4 py-2 rounded-lg font-medium shadow-md hover:shadow-cyan-500/20 transition-all active:scale-95 flex items-center justify-center gap-2"
             >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
               </svg>
               Langganan Sekarang
             </button>
-            <p v-if="!authState.isAuth" class="text-xs text-center text-gray-500 dark:text-gray-400 mt-2">
+            <p v-if="!authState.isAuth" class="text-xs text-center text-gray-500 dark:text-gray-400 mt-1">
               Harap login untuk berlangganan
             </p>
           </div>
@@ -547,7 +545,7 @@ import { authState } from '../authState'
 useSEO(
   ref('Beranda'), 
   ref('TeknoNalar - Pusat edukasi teknologi, tutorial pemrograman, dan analisis keamanan siber terkini.'), 
-  ref('/images/logo.png')
+  ref('/Image/logo.png')
 )
 
 const articles = ref([])

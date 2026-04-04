@@ -5,14 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Video;
 use App\Services\ActivityLogService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class VideoController extends Controller
 {
     public function index()
     {
-        $videos = Video::with('user:id,name')->latest()->get();
+        $videos = Cache::remember('videos.index', 300, function () {
+            return Video::with('user:id,name')->latest()->get();
+        });
         return response()->json($videos);
     }
 
@@ -29,7 +31,7 @@ class VideoController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'video_file' => 'required|file|mimes:mp4,mov,ogg,qt|max:51200', // Max 50MB
-            'thumbnail_file' => 'nullable|mimes:jpeg,png,jpg|max:10240', // Max 10MB
+            'thumbnail_file' => 'nullable|file|image|mimes:jpeg,png,jpg,webp|max:10240',
             'duration' => 'nullable|string',
         ]);
 
@@ -71,7 +73,7 @@ class VideoController extends Controller
 
         } catch (\Exception $e) {
             Log::error("Video upload failed: " . $e->getMessage());
-            return response()->json(['message' => 'Video upload failed', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Video upload failed'], 500);
         }
     }
 
@@ -104,7 +106,7 @@ class VideoController extends Controller
             
         } catch (\Exception $e) {
             Log::error("Video deletion failed: " . $e->getMessage());
-            return response()->json(['message' => 'Video deletion failed', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Video deletion failed'], 500);
         }
     }
 }

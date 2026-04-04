@@ -22,11 +22,14 @@
         </label>
         <input 
           v-model="email" 
+          @input="validateField('email')" @blur="validateField('email')"
           type="email" 
           placeholder="nama@email.com"
+          :class="{'border-red-500': validationErrors.email}"
           class="input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800" 
           required 
         />
+        <p v-if="validationErrors.email" class="text-red-500 text-xs mt-1">{{ validationErrors.email }}</p>
       </div>
       
       <div>
@@ -38,11 +41,14 @@
         </label>
         <input 
           v-model="password" 
+          @input="validateField('password')" @blur="validateField('password')"
           type="password" 
           placeholder="••••••••"
+          :class="{'border-red-500': validationErrors.password}"
           class="input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800" 
           required 
         />
+        <p v-if="validationErrors.password" class="text-red-500 text-xs mt-1">{{ validationErrors.password }}</p>
       </div>
 
       <!-- Error Message -->
@@ -58,7 +64,7 @@
 
       <!-- Submit Button -->
       <button 
-        :disabled="loading" 
+        :disabled="loading || hasValidationErrors" 
         class="w-full btn-gradient text-white px-6 py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
       >
         <svg v-if="!loading" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -133,24 +139,20 @@
       </div>
     </form>
 
-    <!-- Info Tip -->
-    <div class="mt-6 p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
-      <div class="flex items-start gap-3">
-        <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-        </svg>
-        <div>
-          <p class="text-sm font-semibold text-blue-800 dark:text-blue-200">Tips</p>
-          <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">Gunakan halaman <router-link to="/admin-login" class="underline font-semibold">Admin Login</router-link> untuk akses cepat sebagai administrator.</p>
-        </div>
-      </div>
+    <div class="mt-6">
+      <router-link
+        to="/admin-login"
+        class="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl border border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors"
+      >
+        Admin Login
+      </router-link>
     </div>
   </div>
 </template>
 
 <script setup>
 import axios from 'axios'
-import { ref } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { authState } from '../authState'
 
@@ -164,7 +166,34 @@ const otp = ref('')
 const success = ref('')
 const resendCooldown = ref(0)
 
+const validationErrors = reactive({
+  email: '',
+  password: ''
+})
+
+const validateField = (field) => {
+  if (field === 'email') {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!email.value) validationErrors.email = 'Email wajib diisi'
+    else if (!emailRegex.test(email.value)) validationErrors.email = 'Format email tidak valid'
+    else validationErrors.email = ''
+  }
+  if (field === 'password') {
+    if (!password.value) validationErrors.password = 'Password wajib diisi'
+    else validationErrors.password = ''
+  }
+}
+
+const hasValidationErrors = computed(() => {
+  return Object.values(validationErrors).some(err => err !== '') || !email.value || !password.value
+})
+
 const submit = async () => {
+  validateField('email');
+  validateField('password');
+  
+  if (hasValidationErrors.value) return;
+
   error.value = ''
   loading.value = true
   try {

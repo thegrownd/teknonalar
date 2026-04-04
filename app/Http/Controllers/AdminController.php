@@ -105,8 +105,6 @@ class AdminController extends Controller
 
         DB::beginTransaction();
         try {
-            $oldStatus = $article->status;
-            
             // Update article status
             $article->update([
                 'status' => 'published',
@@ -140,7 +138,6 @@ class AdminController extends Controller
             
             return response()->json([
                 'message' => 'Gagal menyetujui artikel',
-                'error' => $e->getMessage()
             ], 500);
         }
     }
@@ -160,8 +157,6 @@ class AdminController extends Controller
 
         DB::beginTransaction();
         try {
-            $oldStatus = $article->status;
-            
             // Update article status
             $article->update([
                 'status' => 'rejected',
@@ -193,7 +188,6 @@ class AdminController extends Controller
             
             return response()->json([
                 'message' => 'Gagal menolak artikel',
-                'error' => $e->getMessage()
             ], 500);
         }
     }

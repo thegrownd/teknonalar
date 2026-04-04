@@ -6,23 +6,27 @@
     <form v-if="step === 'register'" @submit.prevent="submitRegister">
       <div class="mb-3">
         <label class="block mb-1">Nama</label>
-        <input v-model="form.name" type="text" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required />
+        <input v-model="form.name" @input="validateField('name')" @blur="validateField('name')" type="text" :class="{'border-red-500': validationErrors.name}" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required />
+        <p v-if="validationErrors.name" class="text-red-500 text-xs mt-1">{{ validationErrors.name }}</p>
       </div>
       <div class="mb-3">
         <label class="block mb-1">Email</label>
-        <input v-model="form.email" type="email" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required />
+        <input v-model="form.email" @input="validateField('email')" @blur="validateField('email')" type="email" :class="{'border-red-500': validationErrors.email}" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required />
+        <p v-if="validationErrors.email" class="text-red-500 text-xs mt-1">{{ validationErrors.email }}</p>
       </div>
       <div class="mb-3">
         <label class="block mb-1">Password</label>
-        <input v-model="form.password" type="password" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required minlength="8" />
-        <p class="text-xs text-gray-500 mt-1">Min 8 karakter, huruf besar, kecil, angka, simbol.</p>
+        <input v-model="form.password" @input="validateField('password')" @blur="validateField('password')" type="password" :class="{'border-red-500': validationErrors.password}" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required minlength="8" />
+        <p class="text-xs text-gray-500 mt-1" v-if="!validationErrors.password">Min 8 karakter, huruf besar, kecil, angka, simbol.</p>
+        <p v-if="validationErrors.password" class="text-red-500 text-xs mt-1">{{ validationErrors.password }}</p>
       </div>
       <div class="mb-3">
         <label class="block mb-1">Konfirmasi Password</label>
-        <input v-model="form.password_confirmation" type="password" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required />
+        <input v-model="form.password_confirmation" @input="validateField('password_confirmation')" @blur="validateField('password_confirmation')" type="password" :class="{'border-red-500': validationErrors.password_confirmation}" class="w-full border rounded px-3 py-2 bg-gray-50 text-black dark:bg-gray-700 dark:text-white" required />
+        <p v-if="validationErrors.password_confirmation" class="text-red-500 text-xs mt-1">{{ validationErrors.password_confirmation }}</p>
       </div>
       <div v-if="error" class="text-red-500 mb-2 text-sm">{{ error }}</div>
-      <button :disabled="loading" class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded disabled:opacity-50">
+      <button :disabled="loading || hasValidationErrors" class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded disabled:opacity-50 transition-colors">
         {{ loading ? 'Memproses...' : 'Daftar' }}
       </button>
       <div class="mt-4 text-center">
@@ -60,7 +64,7 @@
 
 <script setup>
 import axios from 'axios'
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { authState } from '../authState'
 
@@ -79,7 +83,53 @@ const form = reactive({
   password_confirmation: ''
 })
 
+const validationErrors = reactive({
+  name: '',
+  email: '',
+  password: '',
+  password_confirmation: ''
+})
+
+const validateField = (field) => {
+  if (field === 'name') {
+    if (!form.name.trim()) validationErrors.name = 'Nama wajib diisi'
+    else validationErrors.name = ''
+  }
+  if (field === 'email') {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!form.email) validationErrors.email = 'Email wajib diisi'
+    else if (!emailRegex.test(form.email)) validationErrors.email = 'Format email tidak valid'
+    else validationErrors.email = ''
+  }
+  if (field === 'password') {
+    if (!form.password) validationErrors.password = 'Password wajib diisi'
+    else if (form.password.length < 8) validationErrors.password = 'Password minimal 8 karakter'
+    else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])/.test(form.password)) {
+      validationErrors.password = 'Password harus mengandung huruf besar, kecil, angka, dan simbol'
+    } else validationErrors.password = ''
+    
+    if (form.password_confirmation) validateField('password_confirmation')
+  }
+  if (field === 'password_confirmation') {
+    if (!form.password_confirmation) validationErrors.password_confirmation = 'Konfirmasi password wajib diisi'
+    else if (form.password !== form.password_confirmation) validationErrors.password_confirmation = 'Password tidak cocok'
+    else validationErrors.password_confirmation = ''
+  }
+}
+
+const hasValidationErrors = computed(() => {
+  return Object.values(validationErrors).some(err => err !== '') || 
+         !form.name || !form.email || !form.password || !form.password_confirmation
+})
+
 const submitRegister = async () => {
+  validateField('name');
+  validateField('email');
+  validateField('password');
+  validateField('password_confirmation');
+  
+  if (hasValidationErrors.value) return;
+
   error.value = ''
   loading.value = true
   try {

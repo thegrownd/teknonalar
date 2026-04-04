@@ -6,9 +6,9 @@
         <div class="flex justify-between items-center py-4">
           <!-- Logo & Brand -->
           <router-link to="/" class="flex items-center gap-3 group">
-            <img src="/Image/logo.png" alt="Logo Tekno Nalar" width="40" class="w-10 h-auto object-contain" />
+            <img :src="logoPath" alt="Logo Tekno Nalar" width="36" class="w-9 h-auto object-contain" />
             <div class="flex flex-col">
-              <div class="font-bold text-xl tracking-tight leading-tight">TeknoNalar</div>
+              <div class="font-bold text-lg tracking-tight leading-tight">TeknoNalar</div>
               <div class="text-xs text-muted leading-tight">Teknologi & Cyber Security</div>
             </div>
           </router-link>
@@ -22,9 +22,9 @@
                 @keyup.enter="search" 
                 type="search" 
                 placeholder="Cari artikel..." 
-                class="input-theme w-64 pl-10 pr-4 py-2.5 rounded-xl outline-none transition-all"
+                class="input-theme w-56 pl-9 pr-4 py-2 rounded-xl outline-none transition-all"
               />
-              <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-[var(--color-primary)] transition-colors" viewBox="0 0 24 24" fill="currentColor">
+              <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-[var(--color-primary)] transition-colors" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
               </svg>
             </div>
@@ -35,13 +35,13 @@
             <!-- Theme Toggle -->
             <button 
               @click="toggleTheme" 
-              class="p-2.5 rounded-xl border border-theme hover:border-[var(--color-primary)] text-primary transition-all group"
+              class="p-2 rounded-xl border border-theme hover:border-[var(--color-primary)] text-primary transition-all group"
               aria-label="Toggle theme"
             >
-              <svg v-if="!isDark" class="w-5 h-5 group-hover:rotate-180 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor">
+              <svg v-if="!isDark" class="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 18a6 6 0 110-12 6 6 0 010 12zm0 4a1 1 0 001-1v-1a1 1 0 10-2 0v1a1 1 0 001 1zm0-19a1 1 0 001-1V1a1 1 0 10-2 0v1a1 1 0 001 1zM4.22 5.64a1 1 0 10-1.41-1.41l-.7.7a1 1 0 101.41 1.41l.7-.7zm16.69-.71a1 1 0 00-1.41 0l-.7.7a1 1 0 101.41 1.41l.7-.7a1 1 0 000-1.41zM4 12a1 1 0 01-1-1H2a1 1 0 100 2h1a1 1 0 011-1zm18 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zM4.22 18.36l-.7.7a1 1 0 101.41 1.41l.7-.7a1 1 0 10-1.41-1.41zm15.36.7l.7.7a1 1 0 001.41-1.41l-.7-.7a1 1 0 10-1.41 1.41z"/>
               </svg>
-              <svg v-else class="w-5 h-5 group-hover:rotate-180 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor">
+              <svg v-else class="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
               </svg>
             </button>
@@ -50,7 +50,7 @@
             <router-link 
               v-if="!isAuth" 
               to="/login" 
-              class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-card hover:bg-[var(--color-primary)] hover:text-white text-primary rounded-xl border border-theme transition-all"
+              class="hidden sm:inline-flex items-center gap-2 px-3 py-2 bg-card hover:bg-[var(--color-primary)] hover:text-white text-primary rounded-lg border border-theme transition-all"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
@@ -60,7 +60,7 @@
             <button 
               v-else 
               @click="logout" 
-              class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 rounded-xl border border-red-500/30 transition-all"
+              class="hidden sm:inline-flex items-center gap-2 px-3 py-2 bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 rounded-lg border border-red-500/30 transition-all"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
@@ -71,12 +71,12 @@
             <!-- Sidebar Toggle (All Screens) -->
             <button 
               @click="toggleSidebar"
-              class="inline-flex p-2.5 rounded-xl border border-theme hover:border-[var(--color-primary)] text-primary transition-all ml-2"
+              class="inline-flex p-2 rounded-lg border border-theme hover:border-[var(--color-primary)] text-primary transition-all ml-2"
               aria-label="Menu"
               aria-haspopup="true"
               :aria-expanded="sidebarOpen"
             >
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
               </svg>
             </button>
@@ -154,10 +154,10 @@
         
         <!-- Drawer -->
         <div class="relative w-full sm:w-80 h-full bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col border-l border-gray-200 dark:border-gray-800 transform transition-all duration-300">
-            <div class="flex justify-between items-center mb-8">
-                <h2 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">Menu</h2>
-                <button @click="sidebarOpen = false" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
-                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">Menu</h2>
+                <button @click="sidebarOpen = false" class="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                 </button>
             </div>
             
@@ -174,10 +174,10 @@
                     <router-link 
                         to="/" 
                         @click="sidebarOpen = false"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-cyan-500 hover:text-white dark:hover:bg-cyan-600 text-gray-700 dark:text-gray-200 transition-all group"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-cyan-500 hover:text-white dark:hover:bg-cyan-600 text-gray-700 dark:text-gray-200 transition-all group text-sm"
                         active-class="bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold"
                     >
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
                         <span class="font-medium">Beranda</span>
                     </router-link>
                     <router-link 
@@ -294,6 +294,7 @@ const isAdmin = computed(() => authState.isAdmin)
 const isSuperAdmin = computed(() => authState.isSuperAdmin)
 const isDark = ref(false)
 const menuOpen = ref(false)
+const logoPath = '/Image/logo.png'
 const q = ref('')
 const router = useRouter()
 const showLogoutModal = ref(false)

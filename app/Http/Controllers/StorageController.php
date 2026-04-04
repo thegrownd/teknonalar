@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StorageController extends Controller
 {
@@ -13,8 +12,11 @@ class StorageController extends Controller
      */
     public function serve(Request $request, $path)
     {
-        // Validate path to prevent directory traversal
-        $path = str_replace(['../', '..\\'], '', $path);
+        if (str_contains($path, '..') || str_contains($path, "\0")) {
+            abort(404, 'File not found');
+        }
+
+        $path = ltrim(str_replace('\\', '/', $path), '/');
         
         // Check if file exists in public disk
         if (!Storage::disk('public')->exists($path)) {

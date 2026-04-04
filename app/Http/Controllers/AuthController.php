@@ -163,14 +163,14 @@ class AuthController extends Controller
             $url = Socialite::driver('google')->stateless()->redirect()->getTargetUrl();
             return response()->json(['url' => $url]);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Gagal menginisialisasi Google Auth: ' . $e->getMessage()], 500);
+            return response()->json(['message' => 'Gagal menginisialisasi Google Auth'], 500);
         }
     }
 
     public function handleGoogleCallback(Request $request)
     {
         try {
-            \Illuminate\Support\Facades\Log::info('Google Callback hit', ['request' => $request->all()]);
+            \Illuminate\Support\Facades\Log::info('Google Callback hit');
             
             try {
                 $socialUser = Socialite::driver('google')->stateless()->user();
@@ -231,7 +231,7 @@ class AuthController extends Controller
                 'message' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
-            return response()->json(['message' => 'Gagal login dengan Google: ' . $e->getMessage()], 500);
+            return response()->json(['message' => 'Gagal login dengan Google'], 500);
         }
     }
 

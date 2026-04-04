@@ -27,9 +27,8 @@ class Article extends Model
 
     protected $casts = [
         'is_admin_post' => 'boolean',
+        'deleted_at' => 'datetime',
     ];
-
-    protected $dates = ['deleted_at'];
 
     public function user()
     {

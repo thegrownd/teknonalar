@@ -2,7 +2,10 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "verify:logo:prebuild": "node scripts/verify-logo.mjs --phase=prebuild",
+        "verify:logo:postbuild": "node scripts/verify-logo.mjs --phase=postbuild",
+        "verify:logo": "node scripts/verify-logo.mjs",
+        "build": "npm run verify:logo:prebuild && vite build && npm run verify:logo:postbuild",
         "dev": "vite",
         "test": "vitest"
     },

@@ -270,7 +270,7 @@ const pageDescription = computed(() => {
   if (!article.value?.content) return ''
   return article.value.content.substring(0, 160).replace(/\n/g, ' ') + '...'
 })
-const pageImage = computed(() => article.value?.image_url || '/images/logo.png')
+const pageImage = computed(() => article.value?.image_url || '/Image/logo.png')
 
 // Schema.org Structured Data
 const articleSchema = computed(() => {
@@ -279,7 +279,7 @@ const articleSchema = computed(() => {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": article.value.title,
-    "image": [article.value.image_url || '/images/logo.png'],
+    "image": [article.value.image_url || '/Image/logo.png'],
     "datePublished": new Date(article.value.created_at).toISOString(),
     "dateModified": new Date(article.value.updated_at).toISOString(),
     "author": [{

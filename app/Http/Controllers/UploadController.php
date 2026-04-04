@@ -11,12 +11,13 @@ class UploadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'file' => ['required', 'image', 'max:5120'], // Max 5MB
+            'file' => ['required', 'file', 'image', 'mimes:jpeg,jpg,png,webp,gif', 'max:5120'],
         ]);
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $filename = Str::random(20) . '.' . $file->getClientOriginalExtension();
+            $extension = $file->guessExtension() ?: 'jpg';
+            $filename = Str::random(20) . '.' . $extension;
             $path = $file->storeAs('public/uploads', $filename);
             
             $url = Storage::url($path);

@@ -25,7 +25,7 @@ export function useSEO(title, description, image, type = 'website', schema = nul
         // Open Graph
         updateMeta('og:title', title.value || 'TeknoNalar', 'property');
         updateMeta('og:description', description.value || 'TeknoNalar - Platform edukasi teknologi.', 'property');
-        updateMeta('og:image', image.value || '/images/logo.png', 'property'); // Fallback image
+        updateMeta('og:image', image.value || '/Image/logo.png', 'property');
         updateMeta('og:type', type, 'property');
         updateMeta('og:url', window.location.href, 'property');
         updateMeta('og:site_name', 'TeknoNalar', 'property');
@@ -34,7 +34,7 @@ export function useSEO(title, description, image, type = 'website', schema = nul
         updateMeta('twitter:card', 'summary_large_image');
         updateMeta('twitter:title', title.value || 'TeknoNalar');
         updateMeta('twitter:description', description.value || 'TeknoNalar - Platform edukasi teknologi.');
-        updateMeta('twitter:image', image.value || '/images/logo.png');
+        updateMeta('twitter:image', image.value || '/Image/logo.png');
 
         // JSON-LD Schema
         if (schema) {

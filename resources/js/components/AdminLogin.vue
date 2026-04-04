@@ -23,7 +23,6 @@
         <input 
           v-model="email" 
           type="email" 
-          placeholder="admin@example.com"
           class="input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all focus:border-purple-500 focus:ring-2 focus:ring-purple-200 dark:focus:ring-purple-800" 
           required 
         />

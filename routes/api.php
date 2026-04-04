@@ -20,11 +20,11 @@ Route::prefix('auth')->group(function () {
     Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:api');
 });
 
-Route::get('articles', [ArticleController::class, 'index']);
-Route::get('articles/popular', [ArticleController::class, 'popular']);
-Route::get('articles/{article}', [ArticleController::class, 'show']);
-Route::get('articles/{article}/comments', [CommentController::class, 'index']);
-Route::get('videos', [VideoController::class, 'index']);
+Route::get('articles', [ArticleController::class, 'index'])->middleware('cache.headers:public;max_age=120;etag');
+Route::get('articles/popular', [ArticleController::class, 'popular'])->middleware('cache.headers:public;max_age=300;etag');
+Route::get('articles/{article}', [ArticleController::class, 'show'])->middleware('cache.headers:public;max_age=60;etag');
+Route::get('articles/{article}/comments', [CommentController::class, 'index'])->middleware('cache.headers:public;max_age=60;etag');
+Route::get('videos', [VideoController::class, 'index'])->middleware('cache.headers:public;max_age=300;etag');
 Route::post('videos/{id}/view', [VideoController::class, 'incrementViews']);
 
 Route::middleware('auth:api')->group(function () {

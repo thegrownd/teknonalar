@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Article;
 use App\Observers\ArticleObserver;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->environment('production') || env('APP_FORCE_HTTPS', false)) {
+            URL::forceScheme('https');
+        }
+
         Article::observe(ArticleObserver::class);
     }
 }

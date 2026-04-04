@@ -48,11 +48,13 @@
           </label>
           <input 
             v-model="title" 
+            @input="validateField('title')" @blur="validateField('title')"
             type="text" 
             placeholder="Masukkan judul artikel yang menarik..." 
-            class="input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all text-lg font-medium"
+            :class="['input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all text-lg font-medium', validationErrors.title ? 'border-red-500' : '']"
             required 
           />
+          <p v-if="validationErrors.title" class="text-red-500 text-xs mt-1">{{ validationErrors.title[0] || validationErrors.title }}</p>
         </div>
 
         <!-- Image Upload Section -->
@@ -86,11 +88,13 @@
           <div v-if="uploadMethod === 'url'" class="space-y-2 animate-fade-in">
             <input 
               v-model="image_url" 
+              @input="validateField('image_url')" @blur="validateField('image_url')"
               type="url" 
               placeholder="https://example.com/image.jpg" 
-              class="input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all"
+              :class="['input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all', validationErrors.image_url ? 'border-red-500' : '']"
               :required="uploadMethod === 'url'"
             />
+            <p v-if="validationErrors.image_url" class="text-red-500 text-xs mt-1">{{ validationErrors.image_url[0] || validationErrors.image_url }}</p>
             <p class="text-xs text-muted flex items-center gap-1">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
@@ -266,10 +270,12 @@
           </label>
           <textarea 
             v-model="content" 
+            @input="validateField('content')" @blur="validateField('content')"
             placeholder="Tulis konten artikel Anda di sini..." 
-            class="input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all min-h-[300px] resize-y"
+            :class="['input-theme w-full px-4 py-3 rounded-xl border-2 outline-none transition-all min-h-[300px] resize-y', validationErrors.content ? 'border-red-500' : '']"
             required 
           />
+          <p v-if="validationErrors.content" class="text-red-500 text-xs mt-1">{{ validationErrors.content[0] || validationErrors.content }}</p>
           <div class="flex items-center justify-between text-xs text-muted">
             <span>{{ content.length }} karakter</span>
             <span>Minimal 50 karakter</span>
@@ -418,6 +424,40 @@ const showSuccessModal = ref(false)
 const lastSaved = ref(null)
 const hasDraft = ref(false)
 
+const validateField = (field) => {
+  const errors = { ...validationErrors.value }
+  
+  if (field === 'title') {
+    if (!title.value.trim()) errors.title = 'Judul artikel wajib diisi'
+    else if (title.value.length > 255) errors.title = 'Judul maksimal 255 karakter'
+    else delete errors.title
+  }
+  
+  if (field === 'content') {
+    if (!content.value.trim()) errors.content = 'Konten artikel wajib diisi'
+    else if (content.value.length < 50) errors.content = 'Konten artikel minimal 50 karakter'
+    else delete errors.content
+  }
+  
+  if (field === 'image_url' && uploadMethod.value === 'url') {
+    if (!image_url.value) errors.image_url = 'URL gambar wajib diisi'
+    else {
+      try {
+        new URL(image_url.value)
+        delete errors.image_url
+      } catch (e) {
+        errors.image_url = 'Format URL tidak valid'
+      }
+    }
+  }
+  
+  validationErrors.value = errors
+}
+
+const hasValidationErrors = computed(() => {
+  return Object.keys(validationErrors.value).length > 0 || !title.value || !content.value || (uploadMethod.value === 'url' && !image_url.value)
+})
+
 const handleSuccessModalClose = () => {
   showSuccessModal.value = false
   if (!isEdit.value) router.push('/')
@@ -546,6 +586,11 @@ const processFile = (file) => {
   image_url.value = URL.createObjectURL(file)
   imageLoaded.value = false
   error.value = ''
+  
+  // Clear validation errors for image
+  const errors = { ...validationErrors.value }
+  delete errors.image_url
+  validationErrors.value = errors
 }
 
 const onLocalFileChange = (e) => {
@@ -733,13 +778,12 @@ const previewContrast = computed(() => {
 
 const submit = async () => {
   error.value = ''
-  validationErrors.value = {}
   
-  // Validation
-  if (content.value.length < 50) {
-    error.value = 'Konten artikel minimal 50 karakter'
-    return
-  }
+  validateField('title')
+  validateField('content')
+  if (uploadMethod.value === 'url') validateField('image_url')
+  
+  if (hasValidationErrors.value) return
   
   loading.value = true
   

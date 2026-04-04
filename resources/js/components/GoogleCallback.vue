@@ -41,8 +41,6 @@ const retryLogin = () => {
 
 onMounted(async () => {
   const code = route.query.code;
-  
-  console.log('Google Callback mounted. Code present:', !!code);
 
   if (!code) {
     error.value = 'Kode otentikasi tidak ditemukan. Silakan ulangi proses login.';
@@ -50,13 +48,9 @@ onMounted(async () => {
   }
 
   try {
-    // Kirim code ke backend
-    console.log('Sending code to backend...');
     const response = await axios.post('/auth/google/callback', { 
         code: code 
     });
-
-    console.log('Backend response received:', response.status);
 
     const { access_token, user, is_super_admin } = response.data;
 
@@ -67,7 +61,6 @@ onMounted(async () => {
         if (typeof authState !== 'undefined' && authState.login) {
             authState.login(access_token, user, isAdmin, is_super_admin);
         } else {
-            console.error('CRITICAL: authState is not defined or missing login method', { authState });
             // Fallback manual jika authState bermasalah
             localStorage.setItem('token', access_token);
             localStorage.setItem('user', JSON.stringify(user));
@@ -75,8 +68,6 @@ onMounted(async () => {
             localStorage.setItem('is_super_admin', is_super_admin ? 'true' : 'false');
             axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
         }
-        
-        console.log('Login successful. User:', user.email, 'Role:', isAdmin ? 'Admin' : 'User');
 
         // Redirect berdasarkan role
         if (isAdmin) {
@@ -89,10 +80,7 @@ onMounted(async () => {
     }
 
   } catch (e) {
-    console.error('Google Auth Error:', e);
-    
     if (e.response) {
-        console.error('Error Response:', e.response.data);
         error.value = e.response.data.message || 'Terjadi kesalahan pada server saat memproses login.';
     } else if (e.request) {
         error.value = 'Tidak dapat menghubungi server. Periksa koneksi internet Anda.';

@@ -49,14 +49,16 @@
         <div class="flex-1">
           <textarea
             v-model="newComment"
+            @input="validateComment" @blur="validateComment"
             rows="3"
-            class="w-full rounded-lg input-theme p-3 text-primary placeholder:text-muted focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all duration-300"
+            :class="['w-full rounded-lg input-theme p-3 text-primary placeholder:text-muted focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all duration-300', commentError ? 'border-red-500' : '']"
             placeholder="Tulis komentar Anda..."
           ></textarea>
+          <p v-if="commentError" class="text-red-500 text-xs mt-1">{{ commentError }}</p>
           <div class="flex justify-end mt-2">
             <button 
               @click="submitComment" 
-              :disabled="isSubmitting || !newComment.trim()"
+              :disabled="isSubmitting || !newComment.trim() || !!commentError"
               class="btn-gradient px-6 py-2 rounded-lg font-medium shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {{ isSubmitting ? 'Mengirim...' : 'Kirim Komentar' }}
@@ -135,10 +137,12 @@
               <div class="flex-1">
                  <textarea
                     v-model="replyContent"
+                    @input="validateReply" @blur="validateReply"
                     rows="2"
-                    class="w-full rounded-lg input-theme p-3 text-sm text-primary placeholder:text-muted dark:placeholder:text-white focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-colors duration-300"
+                    :class="['w-full rounded-lg input-theme p-3 text-sm text-primary placeholder:text-muted dark:placeholder:text-white focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-colors duration-300', replyError ? 'border-red-500' : '']"
                     placeholder="Tulis balasan..."
                   ></textarea>
+                  <p v-if="replyError" class="text-red-500 text-xs mt-1">{{ replyError }}</p>
                   <div class="flex justify-end gap-2 mt-2">
                     <button 
                       @click="activeReplyId = null"
@@ -148,7 +152,7 @@
                     </button>
                     <button 
                       @click="submitReply(comment.id)"
-                      :disabled="isSubmitting || !replyContent.trim()"
+                      :disabled="isSubmitting || !replyContent.trim() || !!replyError"
                       class="px-4 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow-sm disabled:opacity-50 transition-colors text-sm font-medium"
                     >
                       Kirim Balasan
@@ -225,6 +229,8 @@ const loading = ref(true)
 const pagination = ref({})
 const newComment = ref('')
 const replyContent = ref('')
+const commentError = ref('')
+const replyError = ref('')
 const activeReplyId = ref(null)
 const isSubmitting = ref(false)
 const totalComments = ref(0)
@@ -240,6 +246,18 @@ const contentSizeClass = computed(() => {
     default: return 'text-base'
   }
 })
+
+const validateComment = () => {
+  if (!newComment.value.trim()) commentError.value = 'Komentar tidak boleh kosong'
+  else if (newComment.value.length > 500) commentError.value = 'Komentar maksimal 500 karakter'
+  else commentError.value = ''
+}
+
+const validateReply = () => {
+  if (!replyContent.value.trim()) replyError.value = 'Balasan tidak boleh kosong'
+  else if (replyContent.value.length > 500) replyError.value = 'Balasan maksimal 500 karakter'
+  else replyError.value = ''
+}
 
 onMounted(() => {
   checkAuth()

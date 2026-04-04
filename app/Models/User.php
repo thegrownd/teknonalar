@@ -66,7 +66,7 @@ class User extends Authenticatable implements JWTSubject
 
     public function isSuperAdmin(): bool
     {
-        return (bool) $this->is_admin && $this->email === 'admin@gmail.com';
+        return (bool) $this->is_admin && $this->email === env('SUPER_ADMIN_EMAIL', 'admin@gmail.com');
     }
 
     public function getIsSuperAdminAttribute(): bool

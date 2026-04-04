@@ -8,17 +8,22 @@ use App\Models\Notification;
 use App\Services\ActivityLogService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class ArticleController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with('user:id,name')
-            ->where('status', 'published')
-            ->latest()
-            ->paginate(10);
+        $page = max((int) $request->query('page', 1), 1);
+        $cacheKey = "articles.index.page.{$page}";
+        $articles = Cache::remember($cacheKey, 120, function () {
+            return Article::with('user:id,name')
+                ->where('status', 'published')
+                ->latest()
+                ->paginate(10);
+        });
 
         return response()->json($articles);
     }
@@ -57,7 +62,7 @@ class ArticleController extends Controller
         // Get top 10 articles by weekly views
         // Exclude articles that have been popular in previous weeks
         // Cache for 10 minutes to handle high traffic
-        $articles = \Illuminate\Support\Facades\Cache::remember('articles.popular', 600, function () {
+        $articles = Cache::remember('articles.popular', 600, function () {
             return Article::with('user:id,name')
                 ->where('status', 'published')
                 ->where('is_historically_popular', false) // Only show new popular articles
@@ -69,6 +74,54 @@ class ArticleController extends Controller
         return response()->json($articles);
     }
 
+    protected function handleImageUpload($file)
+    {
+        $extension = strtolower($file->getClientOriginalExtension());
+        $fileName = time() . '_' . uniqid() . '.' . $extension;
+        $directory = storage_path('app/public/article_images');
+
+        if (!file_exists($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $filePath = $directory . '/' . $fileName;
+
+        // Validasi tipe MIME yang tepat
+        $mime = mime_content_type($file->getRealPath());
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        
+        if (!in_array($mime, $allowedMimes)) {
+            throw new \Exception('Tipe file tidak didukung.');
+        }
+
+        // Kompresi otomatis untuk file besar (> 2MB)
+        if ($file->getSize() > 2 * 1024 * 1024) {
+            $image = null;
+            if ($mime == 'image/jpeg') {
+                $image = imagecreatefromjpeg($file->getRealPath());
+                imagejpeg($image, $filePath, 75); // 75% quality
+            } elseif ($mime == 'image/png') {
+                $image = imagecreatefrompng($file->getRealPath());
+                // Konversi PNG ke JPEG untuk kompresi (opsional) atau pertahankan PNG
+                imagepng($image, $filePath, 8); // 0-9 compression level
+            } elseif ($mime == 'image/webp') {
+                $image = imagecreatefromwebp($file->getRealPath());
+                imagewebp($image, $filePath, 75);
+            } elseif ($mime == 'image/gif') {
+                copy($file->getRealPath(), $filePath); // GIF tidak dikompresi dengan GD agar animasi tidak rusak
+            }
+
+            if ($image) {
+                imagedestroy($image);
+            }
+        } else {
+            // Simpan langsung jika < 2MB
+            copy($file->getRealPath(), $filePath);
+        }
+
+        return '/storage/article_images/' . $fileName;
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -76,15 +129,18 @@ class ArticleController extends Controller
             'content' => ['required', 'string', 'min:50'],
             'category' => ['required', 'string', Rule::in(['Cyber Security', 'Pemrograman', 'Teknologi', 'Sistem Digital'])],
             'image_url' => ['nullable', 'url', 'required_without:image_file'],
-            'image_file' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp', 'max:5120', 'required_without:image_url'],
+            'image_file' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,gif', 'max:5120', 'required_without:image_url'],
         ]);
 
         DB::beginTransaction();
         try {
             // Handle Image Upload if present
             if ($request->hasFile('image_file')) {
-                $path = $request->file('image_file')->store('article_images', 'public');
-                $validated['image_url'] = '/storage/' . $path;
+                try {
+                    $validated['image_url'] = $this->handleImageUpload($request->file('image_file'));
+                } catch (\Exception $e) {
+                    return response()->json(['message' => 'Gagal memproses gambar: ' . $e->getMessage()], 422);
+                }
                 unset($validated['image_file']);
             }
 
@@ -138,7 +194,6 @@ class ArticleController extends Controller
             
             return response()->json([
                 'message' => 'Gagal membuat artikel',
-                'error' => $e->getMessage()
             ], 500);
         }
     }
@@ -160,7 +215,7 @@ class ArticleController extends Controller
             'content' => ['sometimes', 'required', 'string'],
             'category' => ['sometimes', 'required', 'string', Rule::in(['Cyber Security', 'Pemrograman', 'Teknologi', 'Sistem Digital'])],
             'image_url' => ['nullable', 'url'],
-            'image_file' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'image_file' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,gif', 'max:5120'],
         ];
 
         if ($isAdmin) {
@@ -179,8 +234,11 @@ class ArticleController extends Controller
 
             // Handle Image Upload if present
             if ($request->hasFile('image_file')) {
-                $path = $request->file('image_file')->store('article_images', 'public');
-                $validated['image_url'] = '/storage/' . $path;
+                try {
+                    $validated['image_url'] = $this->handleImageUpload($request->file('image_file'));
+                } catch (\Exception $e) {
+                    return response()->json(['message' => 'Gagal memproses gambar: ' . $e->getMessage()], 422);
+                }
                 unset($validated['image_file']);
             }
 
@@ -228,7 +286,6 @@ class ArticleController extends Controller
             
             return response()->json([
                 'message' => 'Gagal memperbarui artikel',
-                'error' => $e->getMessage()
             ], 500);
         }
     }
@@ -264,7 +321,6 @@ class ArticleController extends Controller
             
             return response()->json([
                 'message' => 'Gagal menghapus artikel',
-                'error' => $e->getMessage()
             ], 500);
         }
     }

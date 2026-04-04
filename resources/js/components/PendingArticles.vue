@@ -131,7 +131,7 @@
         <!-- Modal Body (Scrollable) -->
         <div class="p-8 overflow-y-auto custom-scrollbar">
           <img :src="selectedArticle.image_url" class="w-full h-64 object-cover rounded-xl mb-8 shadow-md" alt="Cover">
-          <div class="prose dark:prose-invert max-w-none text-gray-900 dark:text-gray-300" v-html="selectedArticle.content"></div>
+          <div class="prose dark:prose-invert max-w-none text-gray-900 dark:text-gray-300 whitespace-pre-line">{{ selectedArticle.content }}</div>
           
            <!-- Logs Section -->
            <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
@@ -205,7 +205,6 @@ const fetchArticles = async () => {
     articles.value = data.data
     totalPages.value = data.last_page
   } catch (e) {
-    console.error(e)
   } finally {
     loading.value = false
   }
@@ -234,8 +233,6 @@ const fetchLogs = async (articleId) => {
     try {
         const { data } = await axios.get(`/articles/${articleId}/logs`)
         articleLogs.value = data
-    } catch (e) {
-        console.error("Failed to fetch logs", e)
     } finally {
         loadingLogs.value = false
     }
@@ -314,7 +311,7 @@ onMounted(() => {
         articles.value = data.data
         totalPages.value = data.last_page
       })
-      .catch(console.error)
+      .catch(() => {})
   }, 15000)
 })
 

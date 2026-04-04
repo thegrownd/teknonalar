@@ -35,16 +35,16 @@
             </div>
             <div class="p-4 sm:col-span-2">
               <div class="flex items-center justify-between">
-                <h3 class="text-lg font-semibold group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                <h3 class="news-title text-lg font-semibold group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                   {{ t.title }}
                 </h3>
-                <span :class="['text-xs px-2 py-1 rounded', labelClass(t.category)]">{{ t.category }}</span>
+                <span :class="['news-category text-xs px-2 py-1 rounded', labelClass(t.category)]">{{ t.category }}</span>
               </div>
               <div class="flex items-center gap-2 mb-2">
-                <span class="text-xs text-gray-500 dark:text-gray-400">{{ formatDate(t.created_at) }}</span>
+                <span class="news-date text-xs text-gray-500 dark:text-gray-400">{{ formatDate(t.created_at) }}</span>
                 <span v-if="isRead(t.id)" class="text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-gray-500 dark:text-gray-400">Dibaca</span>
               </div>
-              <p class="text-sm text-gray-700 dark:text-gray-200 line-clamp-3">{{ t.content }}</p>
+              <p class="news-excerpt text-sm text-gray-700 dark:text-gray-200 line-clamp-3">{{ t.content }}</p>
             </div>
           </div>
         </article>
